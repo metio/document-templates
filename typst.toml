@@ -1,0 +1,14 @@
+# SPDX-FileCopyrightText: The document-templates Authors
+# SPDX-License-Identifier: 0BSD
+
+[package]
+name = "metio-documents"
+version = "0.1.0"
+entrypoint = "lib.typ"
+authors = ["The document-templates Authors"]
+license = "0BSD"
+description = "Letters, invoices, quotes, contracts, reports and memos in metio's pages design"
+repository = "https://github.com/metio/document-templates"
+keywords = ["letter", "din-5008", "invoice", "contract", "report"]
+compiler = "0.15.1"
+exclude = ["examples", "tests", "fonts", "dev", "vendor", "LICENSES", ".github"]

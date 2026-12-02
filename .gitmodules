@@ -1,0 +1,3 @@
+[submodule "vendor/metio-hugo-theme"]
+	path = vendor/metio-hugo-theme
+	url = https://github.com/metio/metio-hugo-theme.git

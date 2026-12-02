@@ -1,0 +1,14 @@
+;; SPDX-FileCopyrightText: The document-templates Authors
+;; SPDX-License-Identifier: 0BSD
+
+{:packages ["@typst" "@lint"]
+ :commands {"gen-colors" {:run ["dev/gen-colors.sh"]
+                          :description "Write src/colors.typ from the tokens of metio-hugo-theme"}
+            "fmt" {:run "git ls-files -z -- '*.typ' | xargs -0 typstyle --inplace"
+                   :description "Format the Typst sources"}
+            "ci-fmt" {:run "git ls-files -z -- '*.typ' | xargs -0 typstyle --check"
+                      :description "Fail when a Typst source is not formatted"}
+            "test" {:run ["dev/test.sh"]
+                    :description "Check the colours and the invoice arithmetic, compile every example into build/ and compare page 1 with its reference image"}
+            "ci-typst" {:depends ["ci-fmt" "test"]
+                        :description "The Typst gate CI runs"}}}

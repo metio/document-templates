@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: The document-templates Authors
+# SPDX-License-Identifier: 0BSD
+
+.idea/
+.vscode/
+.DS_Store
+.claude/settings.local.json
+.breto.local.edn
+build/

@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: The document-templates Authors
+# SPDX-License-Identifier: 0BSD
+
+[default]
+extend-ignore-re = []
+
+[default.extend-words]
+edn = "edn"
+Unser = "Unser"
+
+[default.extend-identifiers]
+
+[files]
+# The examples and the German labels are written in German on purpose; the
+# fonts and licence texts are upstream files.
+extend-exclude = ["LICENSES/", "fonts/", "vendor/", "examples/letter.typ", "examples/invoice.typ", "examples/sender.typ", "src/theme.typ"]
