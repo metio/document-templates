@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: The document-templates Authors
 // SPDX-License-Identifier: 0BSD
 
-#import "/lib.typ": contract, party
+#import "/lib.typ": annex, contract, indented, party, sub-items
 
 #show: contract.with(
   lang: "en",
@@ -14,19 +14,36 @@
       address: ("Musterstraße 12", "12345 Musterstadt", "Germany"),
       represented-by: "represented by its managing director Erika Mustermann",
       role: "the Contractor",
+      date: datetime(year: 2026, month: 12, day: 2),
     ),
     party(
       "Probehaus AG",
       address: ("Am Testfeld 7", "54321 Probstadt", "Germany"),
       represented-by: "represented by its executive board member Max Beispiel",
       role: "the Client",
+      place: "Probstadt",
+      date: datetime(year: 2026, month: 12, day: 4),
     ),
+  ),
+  preamble: [
+    The Client runs a training workshop in Probstadt whose machines the Contractor supplied in 2024. The parties want the machines serviced on a fixed schedule and agree as follows.
+  ],
+  annexes: (
+    annex(label: <equipment>)[Equipment][
+      #table(
+        columns: (auto, 1fr, auto, auto),
+        [No.], [Machine], [Serial number], [Year],
+        [1], [Band saw BS-400], [FW-24-0117], [2024],
+        [2], [Column drill SB-32], [FW-24-0168], [2024],
+        [3], [Belt grinder BG-150], [FW-24-0203], [2024],
+      )
+    ],
   ),
 )
 
 = Subject of the agreement <subject>
 
-== The Contractor maintains the workshop equipment listed in Annex 1 at the Client's site in Probstadt. <scope>
+== The Contractor maintains the workshop equipment listed in @equipment at the Client's site in Probstadt. <scope>
 
 == Repairs beyond the maintenance described in @scope need a separate order in text form. <repairs>
 
@@ -34,7 +51,13 @@
 
 == The Contractor visits the site once per calendar quarter. The parties agree each date at least four weeks in advance.
 
-== The Client grants access to the equipment during the agreed visit and names a contact person on site. <access>
+== During the agreed visit the Client <access>
+#sub-items(
+  [grants access to the equipment,],
+  [names a contact person on site, and],
+  [switches off and secures the machines named in @equipment before the visit starts.],
+)
+#indented[The Contractor may postpone a visit when one of these duties is not met.]
 
 == A visit the Client cancels less than five working days before its date is charged as set out in @fees. <cancellation>
 

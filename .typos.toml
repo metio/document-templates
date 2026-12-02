@@ -13,4 +13,4 @@ Unser = "Unser"
 [files]
 # The examples and the German labels are written in German on purpose; the
 # fonts and licence texts are upstream files.
-extend-exclude = ["LICENSES/", "fonts/", "vendor/", "examples/letter.typ", "examples/invoice.typ", "examples/sender.typ", "src/theme.typ"]
+extend-exclude = ["LICENSES/", "fonts/", "vendor/", "examples/contract-bilingual.typ", "examples/letter.typ", "examples/invoice.typ", "examples/sender.typ", "src/theme.typ"]
