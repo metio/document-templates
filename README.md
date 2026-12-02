@@ -12,7 +12,7 @@ Typst templates for metio's business documents, set in the pages design of [meti
 | `letter` | A business letter in the DIN 5008 layout, Form B or Form A, whose address field fits a DL or C6/5 window envelope | [`examples/letter.typ`](examples/letter.typ) |
 | `invoice` | An invoice with line items, net, VAT per rate and gross, the due date and the payment details | [`examples/invoice.typ`](examples/invoice.typ) |
 | `quote` | The same with a validity date and without payment details | [`examples/quote.typ`](examples/quote.typ) |
-| `contract` | A contract with its parties, numbered clauses and sub-clauses that cite each other, and a signature block | [`examples/contract.typ`](examples/contract.typ) |
+| `contract` | A contract with its parties, a preamble, numbered clauses and sub-clauses that cite each other, a signature block and annexes, in one language or two side by side | [`examples/contract.typ`](examples/contract.typ), [`examples/contract-bilingual.typ`](examples/contract-bilingual.typ) |
 | `report` | A report with a title page, a table of contents, numbered headings, code, tables and figures | [`examples/report.typ`](examples/report.typ) |
 | `memo` | A short internal memo with a header block | [`examples/memo.typ`](examples/memo.typ) |
 
@@ -114,6 +114,20 @@ typst eval 'query(<invoice-totals>).first().value' --in examples/invoice.typ --r
 
 Level-1 headings are clauses and level-2 headings sub-clauses. A label on either makes it citable, and `@label` prints "§ 3.2" in German and "Section 3.2" in English. See [`examples/contract.typ`](examples/contract.typ).
 
+| Parameter or helper | What it does |
+| --- | --- |
+| `preamble: […]` | Sets a preamble or recitals under the heading "Präambel" or "Preamble" before the first clause. |
+| `annexes: (annex(label: <rights>)[Title][…], …)` | Sets each annex on a page of its own after the signature block. `@rights` prints "Anlage 1" or "Annex 1". Tables keep the columns they are given and take the table style of the template. |
+| `party(…, place: …, date: …)` | Prints the place and date of that party above its signature line. Each line of `address` is set on its own line. |
+| `date:` | A datetime or text below the title. There is no automatic date: today's date would change with every build, and the same source would no longer give the same PDF. |
+| `number-width: 11mm` | The column the sub-clause numbers hang in. The default of 9 mm fits "9.9"; from clause 10 on, use 11 mm. |
+| `justify: false` | Sets paragraphs ragged-right. The default justifies one language and sets two languages ragged-right. |
+| `draft: true` | Prints "ENTWURF" or "DRAFT" across every page; a text replaces the word. |
+| `sub-items[…][…]` | A lettered list inside a sub-clause, indented to its text. |
+| `indented[…]` | Text below a sub-clause, indented to its text. |
+
+With `second-lang: "en"` a contract is bilingual: the language of `lang` on the left, English on the right, row by row in one PDF. The title, the preamble, the roles of the parties and the annex titles then take a pair `("…", "…")`, a clause or sub-clause is `== #bi[…][…]`, and `sub-items` and `indented` take one item per language. Clause citations keep the form of the printed numbers in both columns; annex citations follow the language of the column. See [`examples/contract-bilingual.typ`](examples/contract-bilingual.typ).
+
 ## Reports and memos
 
 `report` opens with a title page and a table of contents. Figures, tables and listings get numbered captions in the pages design, and `callout(kind: "warn", title: …)[…]` draws a callout in the status colours (`info`, `ok`, `warn`, `bad`). `memo` is the short form with a header block and unnumbered headings.
@@ -130,7 +144,7 @@ The toolchain comes from breto: `.breto.edn` names the `@typst` group of [metio/
 
 | Command | What it does |
 | --- | --- |
-| `breto run test` | Checks the colours against the tokens, the invoice arithmetic against the golden files in `tests/totals/`, the inputs the templates refuse in `tests/fail/`, compiles every example into `build/` and compares page 1 of each with its reference image in `tests/visual/`. |
+| `breto run test` | Checks the colours against the tokens, the invoice arithmetic against the golden files in `tests/totals/`, the layout of a bilingual contract in `tests/contract/`, the inputs the templates refuse in `tests/fail/`, compiles every example into `build/` and compares page 1 of each with its reference image in `tests/visual/`. |
 | `dev/test.sh --update` | Writes the golden files and reference images anew. Review the diff before committing it. |
 | `breto run fmt` | Formats the Typst sources with typstyle. |
 | `breto run ci-typst` | The formatting check and the tests, as CI runs them. |
