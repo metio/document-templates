@@ -2,9 +2,9 @@
 # SPDX-FileCopyrightText: The document-templates Authors
 # SPDX-License-Identifier: 0BSD
 #
-# The test gate: the generated colours, the invoice arithmetic, the inputs the
-# templates must refuse, every example, and page 1 of every example against its
-# reference image. PDFs land in build/.
+# The test gate: the generated colours, the invoice arithmetic, the layout of
+# a bilingual contract, the inputs the templates must refuse, every example,
+# and page 1 of every example against its reference image. PDFs land in build/.
 #
 # Usage: dev/test.sh [--update]
 #   --update  rewrites the golden totals and the reference images instead of
@@ -50,6 +50,16 @@ for test in tests/totals/*.typ; do
   else
     printf '%s\n' "${actual}" | diff -u "${golden}" - >&2 || true
     fail "${test} differs from ${golden}"
+  fi
+done
+
+echo "--- contract layout"
+for test in tests/contract/*.typ; do
+  # shellcheck disable=SC2086
+  if checked="$(typst eval 'query(<checked>).first().value' --in "${test}" ${typst_flags})"; then
+    echo "[OK] ${test}: ${checked}"
+  else
+    fail "${test}"
   fi
 done
 

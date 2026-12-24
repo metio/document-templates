@@ -235,6 +235,9 @@
     table: "Tabelle",
     listing: "Listing",
     clause: "§",
+    preamble: "Präambel",
+    annex: "Anlage",
+    draft: "ENTWURF",
   ),
   en: (
     page: "Page",
@@ -284,6 +287,9 @@
     table: "Table",
     listing: "Listing",
     clause: "Section",
+    preamble: "Preamble",
+    annex: "Annex",
+    draft: "DRAFT",
   ),
 )
 
