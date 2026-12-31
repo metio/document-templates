@@ -16,7 +16,7 @@ Typst templates for metio's business documents, set in the pages design of [meti
 | `report` | A report with a title page, a table of contents, numbered headings, code, tables and figures | [`examples/report.typ`](examples/report.typ) |
 | `memo` | A short internal memo with a header block | [`examples/memo.typ`](examples/memo.typ) |
 
-Every pull request compiles the examples, and the `examples` artifact of its Verify run holds the PDFs. The examples use a fictional company: its addresses, IBAN and tax numbers are placeholders.
+The merge queue compiles the examples of every change, and the `examples` artifact of its Verify run holds the PDFs. `breto run test` writes the same PDFs to `build/`. The examples use a fictional company: its addresses, IBAN and tax numbers are placeholders.
 
 ## Using the templates
 
